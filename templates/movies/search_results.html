@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Header -->
+  <h2 class="fw-bold mb-4">🔎 Search Results for "{{ query }}"</h2>
+
+  <!-- Search box to refine results -->
+  <form method="get" action="{% url 'movies:search' %}" class="mb-4">
+    <div class="input-group">
+      <input type="text" name="q" class="form-control" value="{{ query }}" placeholder="Search again...">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </div>
+  </form>
+
+  <!-- Results -->
+  <div class="row">
+    {% for movie in results %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          {% if movie.poster %}
+            <img src="{{ movie.poster.url }}" class="card-img-top" alt="{{ movie.title }}" style="height:320px; object-fit:cover;">
+          {% else %}
+            <img src="{% static 'images/no-poster.png' %}" class="card-img-top" alt="No Poster" style="height:320px; object-fit:cover;">
+          {% endif %}
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title mb-1">{{ movie.title }}</h5>
+            <p class="text-muted small mb-2">{{ movie.category }}</p>
+            <p class="card-text flex-grow-1">{{ movie.description|truncatechars:100 }}</p>
+            {% if movie.rating %}
+              <p>⭐ <strong>{{ movie.rating }}</strong>/10</p>
+            {% endif %}
+            <a href="{% url 'movies:movie_detail' movie.pk %}" class="btn btn-sm btn-outline-primary mt-auto">
+              View Details
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12 text-center mt-4">
+        <p class="text-muted">No results found for "<strong>{{ query }}</strong>".</p>
+        <a href="{% url 'movies:movie_list' %}" class="btn btn-outline-secondary mt-2">Back to Movies</a>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

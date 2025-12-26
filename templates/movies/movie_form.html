@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold mb-4">
+  {% if create %}🎬 Add New Movie{% else %}✏️ Edit Movie{% endif %}
+</h2>
+
+<form method="post" enctype="multipart/form-data" class="card shadow-sm p-4">
+  {% csrf_token %}
+  {{ form.as_p }}
+  
+  <button class="btn btn-primary mt-3" type="submit">
+    {% if create %}Add Movie{% else %}Update Movie{% endif %}
+  </button>
+</form>
+{% endblock %}
